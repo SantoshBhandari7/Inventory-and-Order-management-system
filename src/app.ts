@@ -1,17 +1,24 @@
 import express, { NextFunction, Request, Response } from "express";
+import { errorHandler } from "./middleware/errorhandler.middleware";
 
 const app = express();
 
 app.use(express.json());
-app.get("/",(req:Request, res:Response, next:NextFunction)=>{
-    res.status(200).json({
-        message:"Server is running",
-        success:true,
-        status:"success",
-        data:null,
-    })
-})
+app.get("/", (req: Request, res: Response, next: NextFunction) => {
+  res.status(200).json({
+    message: "Server is running",
+    success: true,
+    status: "success",
+    data: null,
+  });
+});
 
+app.use((req, res, next) => {
+  const error: any = new Error(`cannot get ${req.method} on ${req.path}`);
+  error.statusCode = 404;
+  ((error.status = "false"), next(error));
+});
 
+app.use(errorHandler);
 
 export default app;
