@@ -1,5 +1,7 @@
 import app from "./app";
 
-app.listen(6060, () => {
-  console.log("Server is running at port 6060 ");
+const PORT = 6060;
+
+app.listen(PORT, () => {
+  console.log(`Server is running at port ${PORT} `);
 });
