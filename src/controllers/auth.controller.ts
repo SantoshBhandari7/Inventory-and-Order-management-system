@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { ApiError } from "../utils/apiError.util";
 import User from "../models/user.model";
+import { compare, hash } from "../utils/bcrypt.util";
 
 export const register = async (
   req: Request,
@@ -19,6 +20,10 @@ export const register = async (
     }
 
     const user = new User({ full_name, email, password, phone, role });
+    const hashPassword = await hash(password);
+    user.password = hashPassword;
+
+    await user.save();
 
     res.status(201).json({
       message: "user register successfully",
@@ -49,6 +54,11 @@ export const login = async (
     const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
+      throw new ApiError("Invalid credentials", 404);
+    }
+
+    const passMatch = await compare(password, user.password);
+    if (!passMatch) {
       throw new ApiError("Invalid credentials", 404);
     }
 
