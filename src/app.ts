@@ -1,11 +1,13 @@
 import "dotenv/config";
+import cookieParser from "cookie-parser";
 import express, { NextFunction, Request, Response } from "express";
 import { errorHandler } from "./middleware/errorhandler.middleware";
 import authRoutes from "./routes/auth.routes";
 
 const app = express();
-
+app.use(cookieParser());
 app.use(express.json());
+
 app.get("/", (req: Request, res: Response, next: NextFunction) => {
   res.status(200).json({
     message: "Server is running",
