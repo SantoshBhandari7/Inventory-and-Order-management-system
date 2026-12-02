@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express, { NextFunction, Request, Response } from "express";
 import { errorHandler } from "./middleware/errorhandler.middleware";
+import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.get("/", (req: Request, res: Response, next: NextFunction) => {
     data: null,
   });
 });
+
+app.use("/api/v1/auth", authRoutes);
 
 app.use((req, res, next) => {
   const error: any = new Error(`cannot get ${req.method} on ${req.path}`);
