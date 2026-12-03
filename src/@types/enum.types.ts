@@ -3,3 +3,12 @@ export enum Role {
   ADMIN = "ADMIN",
   WHOLESALER = "WHOLESALER",
 }
+
+export enum Status {
+  PENDING = "PENDING",
+  CONFIRMED = "CONFIRMED",
+  PROCESSING = "PROCESSING",
+  SHIPPED = "SHIPPED",
+  DELIVERED = "DELIVERED",
+  CANCELLED = "CANCELLED",
+}
