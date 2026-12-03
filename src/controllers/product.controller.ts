@@ -77,3 +77,59 @@ export const createProduct = async (
     console.log(error);
   }
 };
+
+export const Update = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+    const { name, description, price, stock } = req.body;
+
+    const product = await Product.findById(id);
+    if (!product) {
+      throw new ApiError("product is not found", 404);
+    }
+
+    if (name) product.name = name;
+    if (description) product.description = description;
+    if (price) product.price = price;
+    if (stock) product.stock = stock;
+
+    await product.save();
+
+    res.status(200).json({
+      message: "Product updated successfully",
+      data: product,
+      status: "success",
+      success: true,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const removeProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+
+    const product = await Product.findByIdAndDelete(id);
+
+    if (!product) {
+      throw new ApiError("product not found", 404);
+    }
+    res.status(200).json({
+      message: "product deleted successfully",
+      data: null,
+      status: "success",
+      success: true,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
