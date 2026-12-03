@@ -8,20 +8,39 @@ import {
 } from "../controllers/product.controller";
 import { authenticate } from "../middleware/auth.middleware";
 import { Role } from "../@types/enum.types";
+import { validate } from "../middleware/validator.middleware";
+import {
+  createProductSchema,
+  deleteProductSchema,
+  getProductSchema,
+  productQuery,
+  updateProductSchema,
+} from "../validators/product.validator";
 
 const router = express.Router();
 
-router.get("/", getAllProducts);
+router.get("/", validate(productQuery), getAllProducts);
 
-router.get("/:id", getProductById);
+router.get("/:id", validate(getProductSchema), getProductById);
 
-router.post("/", authenticate([Role.WHOLESALER, Role.ADMIN]), createProduct);
+router.post(
+  "/",
+  authenticate([Role.WHOLESALER, Role.ADMIN]),
+  validate(createProductSchema),
+  createProduct,
+);
 
-router.put("/:id", authenticate([Role.WHOLESALER, Role.ADMIN]), updateProduct);
+router.put(
+  "/:id",
+  authenticate([Role.WHOLESALER, Role.ADMIN]),
+  validate(updateProductSchema),
+  updateProduct,
+);
 
 router.delete(
   "/:id",
   authenticate([Role.WHOLESALER, Role.ADMIN]),
+  validate(deleteProductSchema),
   removeProduct,
 );
 
