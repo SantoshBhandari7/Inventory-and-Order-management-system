@@ -7,7 +7,7 @@ export const errorHandler = (
   res: Response,
   next: NextFunction,
 ) => {
-  const statusCode: number = error?.statusCode ?? "500";
+  const statusCode: number = error?.statusCode ?? 500;
   const message: string = error?.message ?? "Internal server error";
   const success: boolean = error?.success ?? false;
   const status: "error" | "fail" | "success" = error?.status ?? "error";
