@@ -78,7 +78,7 @@ export const createProduct = async (
   }
 };
 
-export const Update = async (
+export const updateProduct = async (
   req: Request,
   res: Response,
   next: NextFunction,
