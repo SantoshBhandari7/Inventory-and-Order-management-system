@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import z from "zod";
+import { Status } from "../@types/enum.types";
 
 export const createOrderSchema = z.object({
   body: z.object({
@@ -51,6 +52,25 @@ export const updateOrderSchema = z.object({
     }),
     wholesaler: z.string({
       error: "wholesaler must be string",
+    }),
+    product: z.array(
+      z.object({
+        product: z.string({
+          error: "product must be string",
+        }),
+        quantity: z.coerce.number({
+          error: "quantity must be number",
+        }),
+        price: z.coerce.number({
+          error: "price must be number",
+        }),
+      }),
+    ),
+    totalAmount: z.coerce.number({
+      error: "total amount must be number",
+    }),
+    status: z.enum(Status, {
+      error: "Invalid Status",
     }),
   }),
 });
