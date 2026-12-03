@@ -40,6 +40,8 @@ export const createProductSchema = z.object({
           : "wholesaler must be string",
     }),
   }),
+  params: z.object({}).default({}),
+  query: z.object({}).default({}),
 });
 
 export const updateProductSchema = z.object({
