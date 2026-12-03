@@ -1,6 +1,8 @@
+import "dotenv/config";
 export const ENV_CONFIG = {
   port: process.env.PORT!!,
   node_env: process.env.NODE_ENV!!,
+  db_uri: process.env.DB_URI!!,
 
   cookies_expiry: process.env.COOKIES_EXPIRY!!,
 
