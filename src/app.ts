@@ -4,6 +4,7 @@ import express, { NextFunction, Request, Response } from "express";
 import { errorHandler } from "./middleware/errorhandler.middleware";
 import authRoutes from "./routes/auth.routes";
 import productRoutes from "./routes/product.routes";
+import orderRoutes from "./routes/order.routes";
 
 const app = express();
 app.use(cookieParser());
@@ -20,6 +21,7 @@ app.get("/", (req: Request, res: Response, next: NextFunction) => {
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/products", productRoutes);
+app.use("/api/v1/orders", orderRoutes);
 
 app.use((req, res, next) => {
   const error: any = new Error(`cannot get ${req.method} on ${req.path}`);
