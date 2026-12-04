@@ -3,6 +3,7 @@ import Order from "../models/order.model";
 import { ApiError } from "../utils/apiError.util";
 import Product from "../models/product.model";
 import { Status } from "../@types/enum.types";
+import User from "../models/user.model";
 
 export const getAllOrder = async (
   req: Request,
@@ -76,8 +77,19 @@ export const createOrder = async (
 ) => {
   try {
     const { product, quantity } = req.body;
+    const customer = req.user?._id;
 
     const productData = await Product.findById(product);
+
+    // const customerId = await User.findOne({ _id: customer });
+    // if (!customerId) {
+    //   throw new ApiError("customer id is not found", 404);
+    // }
+
+    // const wholesalerId = await User.findOne({ _id: wholesaler });
+    // if (!wholesalerId) {
+    //   throw new ApiError("wholesaler id is not found", 404);
+    // }
 
     if (!productData) {
       throw new ApiError("product not found", 404);
@@ -94,7 +106,7 @@ export const createOrder = async (
     const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
 
     const existingOrder = await Order.findOne({
-      customer: req.user?.id,
+      customer: req.user?._id,
       product,
       quantity,
       createdAt: { $gte: fiveMinutesAgo },
@@ -108,15 +120,15 @@ export const createOrder = async (
     }
 
     const totalAmount = productData.price * quantity;
-    product.stock = product.stock - quantity;
+    productData.stock -= quantity;
     await productData.save();
 
     const order = new Order({
-      customer: req.user?.id,
+      customer,
       wholesaler: productData.wholesaler,
       products: [
         {
-          product,
+          product: productData,
           quantity,
           price: productData.price,
         },

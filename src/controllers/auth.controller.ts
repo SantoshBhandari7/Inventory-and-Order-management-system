@@ -73,7 +73,7 @@ export const login = async (
 
     res.cookie("access_token", access_token, {
       httpOnly: ENV_CONFIG.node_env === "development" ? false : true,
-      maxAge: Number(ENV_CONFIG.cookies_expiry ?? "7") * 24 * 50 * 60 * 1000,
+      maxAge: Number(ENV_CONFIG.cookies_expiry ?? "7") * 24 * 60 * 60 * 1000,
       sameSite: ENV_CONFIG.node_env === "development" ? "lax" : "none",
       secure: ENV_CONFIG.node_env === "development" ? false : true,
     });

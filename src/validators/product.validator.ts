@@ -22,7 +22,7 @@ export const createProductSchema = z.object({
           issue.input === null ? "price is required" : "price must be number",
       })
       .min(0)
-      .positive(),
+      .positive("price must be greater than 0"),
 
     stock: z.coerce
       .number({
@@ -30,8 +30,7 @@ export const createProductSchema = z.object({
           issue.input === null ? "stock is required" : "stock must be number",
       })
       .min(0)
-      .int()
-      .positive(),
+      .int("stock must be integer"),
 
     wholesaler: z.string({
       error: (issue) =>

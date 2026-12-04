@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import Product from "../models/product.model";
 import { ApiError } from "../utils/apiError.util";
+import User from "../models/user.model";
 
 export const getAllProducts = async (
   req: Request,
@@ -54,14 +55,20 @@ export const createProduct = async (
   next: NextFunction,
 ) => {
   try {
-    const { name, description, price, stock } = req.body;
+    const { name, description, price, stock, wholesaler } = req.body;
+   
+
+    const wholesalerId = await User.findOne({ _id: wholesaler });
+    if (!wholesalerId) {
+      throw new ApiError("wholesaler is required", 400);
+    }
 
     const product = new Product({
       name,
       description,
       price,
       stock,
-      wholesaler: req.user.id,
+      wholesaler: wholesalerId._id,
     });
 
     await product.save();

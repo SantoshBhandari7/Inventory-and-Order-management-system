@@ -4,45 +4,16 @@ import { Status } from "../@types/enum.types";
 
 export const createOrderSchema = z.object({
   body: z.object({
-    customer: z.string({
-      error: (issue) =>
-        issue.input === null ? "user is required" : "user must be string",
+    product: z.string({
+      error: "Product ID is required",
     }),
-    wholesaler: z.string({
-      error: (issue) =>
-        issue.input === null
-          ? "wholesaler is required"
-          : "wholesaler must be number",
-    }),
-    products: z.array(
-      z.object({
-        product: z.string({
-          error: (issue) =>
-            issue.input === null
-              ? "product is required"
-              : "product must be required",
-        }),
-        price: z.coerce.number({
-          error: (issue) =>
-            issue.input === null ? "price is required" : "price must be number",
-        }),
-        quantity: z.coerce.number({
-          error: (issue) =>
-            issue.input === null
-              ? "quantity is required"
-              : "quantity must be number",
-        }),
-      }),
-    ),
-    totalAmount: z.coerce.number({
-      error: (issue) =>
-        issue.input === null
-          ? "total amount is required"
-          : "total amount must be number",
-    }),
+    quantity: z.coerce
+      .number({
+        error: "Quantity must be greater than zero",
+      })
+      .int()
+      .positive(),
   }),
-  params: z.object({}).default({}),
-  query: z.object({}).default({}),
 });
 
 export const updateOrderSchema = z.object({
@@ -53,7 +24,7 @@ export const updateOrderSchema = z.object({
     wholesaler: z.string({
       error: "wholesaler must be string",
     }),
-    product: z.array(
+    products: z.array(
       z.object({
         product: z.string({
           error: "product must be string",

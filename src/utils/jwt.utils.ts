@@ -4,7 +4,7 @@ import { ENV_CONFIG } from "../config/Env.config";
 
 export const generateJwtToken = (payload: IPayload) => {
   try {
-    return jwt.sign(payload, ENV_CONFIG.jwt_expires, {
+    return jwt.sign(payload, ENV_CONFIG.jwt_secrete, {
       expiresIn: (ENV_CONFIG.jwt_expires as any) ?? "7d",
     });
   } catch (error) {
