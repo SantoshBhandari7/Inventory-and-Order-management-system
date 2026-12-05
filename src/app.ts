@@ -5,8 +5,18 @@ import authRoutes from "./routes/auth.routes";
 import productRoutes from "./routes/product.routes";
 import orderRoutes from "./routes/order.routes";
 import userRoutes from "./routes/user.routes";
-
+import cors from "cors";
+import { ENV_CONFIG } from "./config/Env.config";
 const app = express();
+
+const allowedOrigins = ENV_CONFIG.allowedOrigins.split(",") ?? [];
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  }),
+);
+
 app.use(cookieParser());
 app.use(express.json());
 
